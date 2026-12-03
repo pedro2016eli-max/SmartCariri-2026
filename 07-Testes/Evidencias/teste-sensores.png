@@ -1,0 +1,35 @@
+# Relatório de Testes – SmartCariri
+
+## 1. Objetivo
+
+Verificar o funcionamento dos componentes desenvolvidos no projeto SmartCariri.
+
+## 2. Ambiente de testes
+
+- Plataforma: GitHub Actions
+- Sistema operacional: Linux (Ubuntu)
+- Linguagem: Python
+- Data: 03/12/2026
+- Tempo de execução: 28 segundos
+
+## 3. Resultados
+
+| Código | Teste | Resultado |
+|---|---|---|
+| T01 | Carregamento do repositório | Aprovado |
+| T02 | Verificação do ambiente Python | Aprovado |
+| T03 | Geração de dados de trânsito | Aprovado |
+| T04 | Geração de dados de iluminação | Aprovado |
+| T05 | Geração de dados ambientais | Aprovado |
+| T06 | Execução dos cinco ciclos de coleta | Aprovado |
+| T07 | Finalização do simulador | Aprovado |
+
+## 4. Conclusão
+
+O simulador apresentou funcionamento satisfatório, realizando cinco ciclos de coleta e gerando 15 registros fictícios dos sensores urbanos, com intervalos de cinco segundos.
+
+Os testes de integração com o banco de dados, comunicação MQTT, segurança e escalabilidade ainda serão realizados.
+
+## 5. Evidências
+
+[Execução no GitHub Actions](https://github.com/pedro2016eli-max/SmartCariri-2026/actions/runs/47030479886)
