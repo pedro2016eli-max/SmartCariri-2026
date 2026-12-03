@@ -1,119 +1,47 @@
-# SmartCariri 2026
 
-![Sensores](https://github.com/pedro2016eli-max/SmartCariri-2026/actions/workflows/teste-sensores.yml/badge.svg)
-![PostgreSQL](https://github.com/pedro2016eli-max/SmartCariri-2026/actions/workflows/teste-banco.yml/badge.svg)
+# SmartCariri – Nuvem Urbana
 
-## Sobre o projeto
-
-O SmartCariri é um projeto acadêmico desenvolvido na disciplina de Sistemas Operacionais, em articulação com Projeto Integrador.
-
-A proposta consiste na criação de uma arquitetura de virtualização e computação em nuvem para o monitoramento de sensores urbanos em Juazeiro do Norte - CE.
-
-O projeto aborda três áreas:
-
-- Monitoramento do trânsito;
-- Iluminação pública;
-- Monitoramento ambiental.
+Projeto desenvolvido para a disciplina de Sistemas Operacionais, com foco em virtualização e computação em nuvem aplicadas ao monitoramento urbano da região do Cariri.
 
 ## Objetivo
 
-Propor uma infraestrutura capaz de receber, processar e armazenar dados urbanos, considerando a escalabilidade, a distribuição do processamento e a segurança das informações.
+Propor uma infraestrutura de nuvem urbana capaz de receber, armazenar e processar informações de sensores relacionados ao trânsito, à iluminação pública e às condições ambientais.
 
-## Tecnologias
-
-### Utilizadas no protótipo
+## Tecnologias utilizadas
 
 - Python
 - PostgreSQL 16
-- Psycopg2
+- Ubuntu
 - GitHub Actions
-- Draw.io
-- Git e GitHub
+- Psycopg2
 
-### Previstas na arquitetura
-
-- Proxmox VE
-- Ubuntu Server
-- MQTT
-- Grafana
-- Firewall
-- TLS
-
-## Arquitetura
-
-A infraestrutura proposta utiliza uma nuvem privada com três servidores físicos e seis máquinas virtuais.
-
-| Máquina virtual | Serviço |
-|---|---|
-| VM01 | Servidor MQTT |
-| VM02 | Processamento de trânsito |
-| VM03 | Processamento de iluminação |
-| VM04 | Processamento ambiental |
-| VM05 | Banco de dados PostgreSQL |
-| VM06 | Painel Grafana |
-
-A divisão dos serviços permite distribuir o processamento e ampliar os recursos conforme a demanda.
-
-## Estrutura do repositório
+## Estrutura do projeto
 
 | Pasta | Conteúdo |
 |---|---|
-| 01-Requisitos | Levantamento de requisitos |
-| 02-Arquitetura | Diagrama da infraestrutura |
-| 03-Virtualizacao | Planejamento dos servidores |
-| 04-Sensores | Simulação em Python |
-| 05-Banco-de-Dados | Scripts SQL e integração |
-| 06-Seguranca | Política de segurança |
-| 07-Testes | Testes, relatórios e evidências |
-| 08-Documentacao | Documentação final |
-| .github/workflows | Automações de testes |
-
-## Funcionamento do protótipo
-
-O simulador Python gera dados fictícios dos três tipos de sensores. Essas informações são armazenadas no PostgreSQL, permitindo a realização de consultas e testes de integridade.
+| 01-Requisitos | Requisitos do sistema |
+| 02-Arquitetura | Arquitetura da infraestrutura |
+| 03-Virtualizacao | Proposta de virtualização |
+| 04-Sensores | Simulação dos sensores urbanos |
+| 05-Banco-de-Dados | Banco de dados e integração |
+| 06-Seguranca | Proposta de segurança |
+| 07-Testes | Testes e evidências de execução |
+| 08-Documentacao | Documentação do projeto |
 
 ## Resultados
 
-Os testes foram realizados utilizando o GitHub Actions.
+- Simulação de três tipos de sensores.
+- Geração de 15 registros em cinco ciclos.
+- Integração com PostgreSQL.
+- Criação de quatro tabelas e três índices.
+- Desenvolvimento de nove consultas SQL.
+- Seis testes de integridade aprovados.
+- Testes automatizados pelo GitHub Actions.
 
-| Indicador | Resultado |
-|---|---:|
-| Sensores cadastrados | 3 |
-| Tabelas criadas | 4 |
-| Registros inseridos pelo SQL | 15 |
-| Registros inseridos pelo Python | 15 |
-| Total de registros | 30 |
-| Consultas SQL executadas | 9 |
-| Testes de integridade aprovados | 6/6 |
+## Infraestrutura proposta
 
-## Segurança
+A arquitetura prevê o uso de Proxmox VE, MQTT, Grafana, firewall e comunicação protegida por TLS. Essas tecnologias fazem parte da proposta de infraestrutura e não foram implantadas no protótipo.
 
-A proposta considera:
+## Finalidade
 
-- Controle de acesso;
-- Autenticação de usuários e dispositivos;
-- Criptografia;
-- Isolamento das redes virtuais;
-- Backups periódicos;
-- Monitoramento da infraestrutura.
-
-## Evidências e documentação
-
-- [Arquitetura](02-Arquitetura/)
-- [Relatório de testes](07-Testes/relatorio-testes.md)
-- [Evidências dos testes](07-Testes/Evidencias/)
-- [Documentação final](08-Documentacao/)
-
-## Situação do projeto
-
-O protótipo de geração e armazenamento de dados foi desenvolvido e testado com sucesso.
-
-A infraestrutura virtualizada, a comunicação MQTT e o painel Grafana fazem parte da proposta de arquitetura e poderão ser implementados futuramente.
-
-## Informações acadêmicas
-
-Disciplina: Sistemas Operacionais
-
-Projeto: SmartCariri 2026
-
-Ano: 2026
+Projeto acadêmico de Sistemas Operacionais, desenvolvido em 2026 para aplicar os conhecimentos adquiridos sobre virtualização, computação em nuvem, segurança e gerenciamento de recursos computacionais.
