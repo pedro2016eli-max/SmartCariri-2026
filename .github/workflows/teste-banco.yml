@@ -61,5 +61,8 @@ jobs:
             test "$total" -eq 10 || exit 1
           done
 
+                - name: Executar testes de integridade
+        run: psql -v ON_ERROR_STOP=1 -f 07-Testes/testes_integridade.sql
+
       - name: Executar consultas
         run: psql -v ON_ERROR_STOP=1 -f 05-Banco-de-Dados/03_Consultas.sql
