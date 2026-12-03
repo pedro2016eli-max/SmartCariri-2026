@@ -1,17 +1,21 @@
 import random
-import time 
+import time
 from datetime import datetime
 
 
-def sensor_transitor():
-    return [
-      "sensor": "TR001",
-      "tipo": "transito:,
-      "local": "centro",
-  def sensor_iluminação():
-      status = random.choice(["Ligado", "Desligado",
-       "falha"})  
-     return {
+def sensor_transito():
+    return {
+        "sensor": "TR001",
+        "tipo": "Transito",
+        "local": "Centro",
+        "veiculos": random.randint(10, 150)
+    }
+
+
+def sensor_iluminacao():
+    status = random.choice(["Ligado", "Desligado", "Falha"])
+
+    return {
         "sensor": "IL001",
         "tipo": "Iluminacao",
         "local": "Lagoa Seca",
@@ -43,7 +47,3 @@ for i in range(5):
     time.sleep(5)
 
 print("Simulacao finalizada.")
-     
-     
-     
-    
