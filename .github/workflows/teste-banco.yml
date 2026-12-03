@@ -1,0 +1,51 @@
+name: Teste PostgreSQL - SmartCariri
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  teste-banco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: smartcariri
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: smartcariri
+
+    steps:
+      - name: Carregar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Criar tabelas
+        run: psql -v ON_ERROR_STOP=1 -f 05-Banco-de-Dados/01_DDL.sql
+
+      - name: Inserir dados
+        run: psql -v ON_ERROR_STOP=1 -f 05-Banco-de-Dados/02_DML.sql
+
+      - name: Executar consultas
+        run: psql -v ON_ERROR_STOP=1 -f 05-Banco-de-Dados/03_Consultas.sql
