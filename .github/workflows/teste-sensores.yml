@@ -1,1 +1,22 @@
+name: Teste dos Sensores - SmartCariri
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste-sensores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Carregar repositorio
+        uses: actions/checkout@v6
+
+      - name: Verificar Python
+        run: python3 --version
+
+      - name: Executar simulador
+        run: python3 04-Sensores/simulador.py
