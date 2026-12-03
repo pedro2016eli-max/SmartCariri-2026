@@ -34,16 +34,21 @@ def sensor_ambiental():
     }
 
 
-for i in range(5):
-    data = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+def executar_simulacao():
+    for i in range(5):
+        data = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
 
-    print("\nSmartCariri - Monitoramento Urbano")
-    print("Data e hora:", data)
-    print(sensor_transito())
-    print(sensor_iluminacao())
-    print(sensor_ambiental())
-    print("-" * 50)
+        print("\nSmartCariri - Monitoramento Urbano")
+        print("Data e hora:", data)
+        print(sensor_transito())
+        print(sensor_iluminacao())
+        print(sensor_ambiental())
+        print("-" * 50)
 
-    time.sleep(5)
+        time.sleep(5)
 
-print("Simulacao finalizada.")
+    print("Simulacao finalizada.")
+
+
+if __name__ == "__main__":
+    executar_simulacao()
